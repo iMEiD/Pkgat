@@ -1,0 +1,4 @@
+# Your domains: one per line, project after a comma
+pkgat.com, Pkgat
+prmptlab.com, AI
+lootedbox.com, Games
