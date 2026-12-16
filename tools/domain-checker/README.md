@@ -155,3 +155,11 @@ node tools/domain-checker/check.mjs --length 4 --charset all
 ```
 node tools/domain-checker/check.mjs --pattern "A-AA,AA-A"
 ```
+
+## فحص اليوزرات في انستقرام وX وتيك توك
+
+```
+node handles.mjs pkgat prmptlab lootedbox
+```
+
+يفتح صفحة كل اسم في المواقع الثلاثة بالمتصفح (حتى 10 أسماء). إذا ظهرت رسالة أن الحساب غير موجود فالاسم غالباً متاح، وإذا ظهر بروفايل فهو محجوز. لا يفحص آلياً لأن هذه المواقع تمنع الفحص الآلي. `--no-open` يطبع الروابط فقط.
