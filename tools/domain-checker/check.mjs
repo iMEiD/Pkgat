@@ -152,6 +152,7 @@ function usage() {
   --pattern, -p <pattern>   per-position pattern: L letter, V vowel, C consonant,
                             D digit, A letter/digit, X letter/digit/hyphen,
                             * = --charset, anything else is literal.
+                            Several patterns: comma-separated (A-AA,AA-A).
                             e.g. CVCV | LLLD | ai**
   --tld <tld>               extension to check (default com), e.g. ai, io, app
   --watch                   watch-list mode for catching drops: re-checks every
@@ -241,7 +242,7 @@ function buildCandidates(opts) {
   if (opts.shape || opts.pattern || opts.length) {
     let gen = opts.shape
       ? opts.shape.toLowerCase().split(',').flatMap((sh) => [...fromShape(sh.trim(), CLASSES[CHARSETS[opts.charset]])])
-      : [...product(patternToSlots(opts.pattern ?? '*'.repeat(opts.length), opts.charset))];
+      : (opts.pattern ?? '*'.repeat(opts.length)).split(',').flatMap((pt) => [...product(patternToSlots(pt.trim(), opts.charset))]);
     if (opts.repeated) gen = gen.filter(hasRepeat);
     lists.push(gen);
   }

@@ -143,3 +143,15 @@ npm run domains -- --tld ai --watch -f tools/domain-checker/lists/watch-ai.txt -
 
 التنبيهات تُضاف إلى `watch-alerts.txt` بتاريخ كل تشغيل. `lists/watch-ai.txt` فيها 125 كلمة
 قوية (مهن الذكاء الاصطناعي، كلمات تصلح اسماً، كلمات عربية) — كلها محجوزة وقت كتابتها.
+
+## كل الدومينات الرباعية
+
+```
+node tools/domain-checker/check.mjs --length 4 --charset all
+```
+
+يفحص كل الأسماء الرباعية من حروف وأرقام وشرطة (قرابة 1.8 مليون اسم). الأسماء الرباعية من حروف وأرقام فقط كلها محجوزة في .com، فالمتاح عادةً ما فيه شرطة. لفحص هذه وحدها (93,312 اسم):
+
+```
+node tools/domain-checker/check.mjs --pattern "A-AA,AA-A"
+```
